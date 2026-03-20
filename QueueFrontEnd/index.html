@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ration Queue System</title>
+
+<style>
+body {
+    margin:0;
+    font-family:Segoe UI;
+    background:linear-gradient(135deg,#43cea2,#185a9d);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.card {
+    background:white;
+    padding:25px;
+    width:90%;
+    max-width:420px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+    animation:fade 0.5s ease-in;
+}
+
+@keyframes fade {
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h2 {
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input,select {
+    width:100%;
+    padding:12px;
+    margin-top:12px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    font-size:15px;
+}
+
+button {
+    width:100%;
+    padding:14px;
+    margin-top:20px;
+    border:none;
+    border-radius:8px;
+    background:#185a9d;
+    color:white;
+    font-size:17px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#0f3d66;
+}
+
+.tokenBox {
+    margin-top:20px;
+    text-align:center;
+    padding:15px;
+    background:#f2f2f2;
+    border-radius:10px;
+}
+
+.tokenNumber {
+    font-size:30px;
+    color:#185a9d;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>Ration Token Booking</h2>
+
+<input id="name" placeholder="Citizen Name">
+<input id="ration" placeholder="Ration Card No">
+
+<select id="category">
+<option value="normal">Normal</option>
+<option value="senior">Senior Citizen</option>
+<option value="disable">Disabled</option>
+</select>
+
+<button onclick="bookToken()">Book Token</button>
+
+<div class="tokenBox" id="result" style="display:none">
+Token Number
+<div class="tokenNumber" id="token"></div>
+</div>
+
+</div>
+
+<script>
+
+function bookToken(){
+
+let data = {
+name:document.getElementById("name").value,
+rationCardNo:document.getElementById("ration").value,
+category:document.getElementById("category").value
+};
+
+fetch("http://localhost:8080/ration/book",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify(data)
+})
+.then(res=>res.json())
+.then(d=>{
+document.getElementById("result").style.display="block";
+document.getElementById("token").innerHTML=d.tokenNumber;
+})
+.catch(err=>alert("Server Error"));
+
+}
+
+</script>
+
+</body>
+</html>
